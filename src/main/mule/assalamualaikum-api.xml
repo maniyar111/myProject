@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="3142afab-3e3f-4297-b812-2ec2e3c3b673" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="assalamualaikum-apiFlow" doc:id="4b4b8945-40ee-4a1d-b532-464e90c97df4" >
+		<http:listener doc:name="Listener" doc:id="19706777-6927-402d-b316-5786d9c13ef0" config-ref="HTTP_Listener_config" path="/assalamualaikum"/>
+		<ee:transform doc:name="Transform Message" doc:id="a425359c-310f-4475-8e73-d8498d23b5e2" >
+			<ee:message >
+				<ee:set-payload ><![CDATA["Assalamualaikum all, welcome to Mulesoft"]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+</mule>
